@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Cosseno Interativo</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    margin:20px;
+}
+
+canvas{
+    border:1px solid #888;
+    width:100%;
+    max-width:800px;
+    height:auto;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Cosseno Interativo</h2>
+
+<canvas id="grafico"
+        width="800"
+        height="400">
+</canvas>
+
+<label>
+Amplitude
+
+<input
+    id="amp"
+    type="range"
+    min="0"
+    max="2"
+    step="0.1"
+    value="1">
+<span id="ampValor">1</span>
+
+</label>
+
+
+<label>
+Frequência (Hz)
+
+<input
+    id="freq"
+    type="range"
+    min="10"
+    max="100"
+    step="1"
+    value="60">
+
+<span id="freqValor">60</span>
+
+</label>
+
+
+<label>
+Fase (graus)
+
+<input
+    id="fase"
+    type="range"
+    min="-180"
+    max="180"
+    step="1"
+    value="0">
+
+<span id="faseValor">0</span>
+
+</label>
+
+<script>
+
+const canvas = document.getElementById("grafico");
+const ctx = canvas.getContext("2d");
+
+const amp=document.getElementById("amp");
+const freq=document.getElementById("freq");
+const fase=document.getElementById("fase");
+
+function desenhar(){
+
+    let A=parseFloat(amp.value);
+    let f=parseFloat(freq.value);
+    let phi=parseFloat(fase.value)*Math.PI/180;
+
+    document.getElementById("ampValor").textContent=A;
+    document.getElementById("freqValor").textContent=f;
+    document.getElementById("faseValor").textContent=fase.value;
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.beginPath();
+
+    ctx.strokeStyle="black";
+
+    ctx.moveTo(0,canvas.height/2);
+
+    ctx.lineTo(canvas.width,canvas.height/2);
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    for(let x=0;x<canvas.width;x++){
+
+        let t=x/canvas.width*0.1;
+
+        let y=A*Math.cos(2*Math.PI*f*t+phi);
+
+        let py=canvas.height/2-120*y;
+
+        if(x==0)
+            ctx.moveTo(x,py);
+        else
+            ctx.lineTo(x,py);
+
+    }
+
+    ctx.strokeStyle="blue";
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+}
+
+amp.oninput=desenhar;
+freq.oninput=desenhar;
+fase.oninput=desenhar;
+
+desenhar();
+
+</script>
+
+</body>
+
+</html>
